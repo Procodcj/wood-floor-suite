@@ -120,6 +120,23 @@ function fmt(n) {
   return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+function fmtInt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function formatOilMixAmount(ozNeeded) {
+  const roundedOz = Math.round(ozNeeded);
+  if (roundedOz < 32) {
+    return `${roundedOz} oz`;
+  }
+  const quarts = Math.floor(roundedOz / 32);
+  const remOz = roundedOz % 32;
+  if (remOz === 0) {
+    return `${fmtInt(quarts)} qt (${fmtInt(roundedOz)} oz total)`;
+  }
+  return `${fmtInt(quarts)} qt + ${remOz} oz (${fmtInt(roundedOz)} oz total)`;
+}
+
 function calculate() {
   const resultEl = document.getElementById("result");
   resultEl.innerHTML = "";
@@ -186,10 +203,13 @@ function calculate() {
 
   const mixRows = colorResults.map(c => {
     const brandSuffix = c.brand ? ` · ${sanitize(c.brand)}` : "";
+    const formattedAmount = stainType === "oil"
+      ? formatOilMixAmount(c.ozNeeded)
+      : `${fmt(c.ozNeeded)} oz`;
     return `
     <div class="result-row">
       <span class="result-label">${sanitize(c.parts)} parts · ${sanitize(c.name)}${brandSuffix}</span>
-      <span class="result-value">${fmt(c.ozNeeded)} oz</span>
+      <span class="result-value">${formattedAmount}</span>
     </div>
   `;
   }).join("");
