@@ -4,48 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wood Floor Suite</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home">
-  <div class="home-card">
+  <main class="home-shell">
+    <header class="home-header">
+      <img src="logo.jpeg" alt="Wood Floor Suite logo" class="brand-logo" width="68" height="68">
+      <div class="brand-copy">
+        <p class="brand-eyebrow">Flooring Tools</p>
+        <h1>Wood Floor <span>Suite</span></h1>
+        <p class="brand-subtitle">Precision field calculators for wood flooring contractors.</p>
+      </div>
+    </header>
 
-    <div class="home-header">
-      <div class="header-label">Flooring Tools</div>
-      <h1>Wood Floor <span>Suite</span></h1>
-    </div>
-
-    <div class="home-body">
+    <section class="tools-grid" aria-label="Flooring calculators">
       <a href="pallet-calculator.html" class="tool-card">
-        <div class="tool-icon">📦</div>
+        <div class="tool-icon" aria-hidden="true">📦</div>
         <div class="tool-info">
-          <div class="tool-name">Pallet Calculator</div>
-          <div class="tool-desc">Calculate square footage from pallet and bundle data</div>
+          <h2 class="tool-name">Pallet Calculator</h2>
+          <p class="tool-desc">Calculate square footage from pallet, bundle, and board dimensions with fractions.</p>
         </div>
-        <div class="tool-arrow">→</div>
+        <span class="tool-cta">Open tool <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
 
       <a href="room-estimator.html" class="tool-card">
-        <div class="tool-icon">📐</div>
+        <div class="tool-icon" aria-hidden="true">📐</div>
         <div class="tool-info">
-          <div class="tool-name">Room Estimator</div>
-          <div class="tool-desc">Measure rooms and calculate total project square footage</div>
+          <h2 class="tool-name">Room Estimator</h2>
+          <p class="tool-desc">Measure multi-section rooms and calculate total project square footage with waste factor.</p>
         </div>
-        <div class="tool-arrow">→</div>
+        <span class="tool-cta">Open tool <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
 
       <a href="stain-calculator.html" class="tool-card">
-        <div class="tool-icon">🪣</div>
+        <div class="tool-icon" aria-hidden="true">🪣</div>
         <div class="tool-info">
-          <div class="tool-name">Stain Calculator</div>
-          <div class="tool-desc">Calculate exact mix quantities for oil and water based stains</div>
+          <h2 class="tool-name">Stain Calculator</h2>
+          <p class="tool-desc">Calculate exact mix quantities and purchase guides for oil and water based stains.</p>
         </div>
-        <div class="tool-arrow">→</div>
+        <span class="tool-cta">Open tool <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
-    </div>
+    </section>
 
-    <div class="footer">Wood Floor Suite · Flooring tools for professionals</div>
-  </div>
+    <footer class="home-footer">Wood Floor Suite · Flooring tools for professionals</footer>
+  </main>
 </body>
 </html>
