@@ -1,3 +1,7 @@
+<p>
+  <img src="logo.jpeg" alt="Wood Floor Suite Logo" width="88">
+</p>
+
 # Wood Floor Suite
 
 A free, open source collection of professional tools built for the wood flooring industry.
@@ -41,11 +45,12 @@ Measure rooms and calculate the total square footage of a flooring project.
 ---
 
 ### 🪣 Stain Calculator
-Calculate exact mix quantities for oil and water based wood stains using a parts-based formula.
+Calculate exact mix quantities for oil-based and water-based wood stains using custom parts-based formulas.
 
 **Oil Based Stain**
 - 1 quart covers approximately 165 sq ft
 - Supports any brand (optional) and text or numeric color identifiers (e.g. `Natural` or `200`)
+- Automatic breakdown in quarts and ounces with total ounces for oil-based mixes (e.g. `18 oz`, `2 qt (64 oz total)`, `3 qt + 14 oz (110 oz total)`)
 - Purchase guide shows how many quarts to buy per color
 
 **Water Based Stain**
@@ -54,6 +59,17 @@ Calculate exact mix quantities for oil and water based wood stains using a parts
 
 **Mix Validation**
 - Strict per-row validation ensures every active color entry has both a valid positive parts value and a color name/number before calculating, preventing unbalanced mix proportions
+
+---
+
+### 🌡️ EMC Calculator
+Calculate wood Equilibrium Moisture Content (EMC) and verify jobsite acclimation conditions prior to installation.
+
+- Computes target **EMC (%)** using the Hailwood-Horrobin equation from the USDA Wood Handbook
+- Supports jobsite temperature in **°F** or **°C** and Relative Humidity (`1–99% RH`)
+- Checks jobsite environment against the recommended living range (`60–80 °F` / `15.5–26.7 °C` and `30–50% RH`)
+- Optional **Moisture Meter Check** to compare wood moisture against target EMC (`±2%` acclimation window, flagging expansion/cupping or shrinkage/gapping risk)
+- Verifies wood-to-subfloor moisture difference based on board width (`4%` max for narrow `< 3"` boards, `2%` max for wide `3"+` boards) and flags subfloors exceeding `12%` moisture
 
 ---
 
@@ -71,13 +87,18 @@ Calculate exact mix quantities for oil and water based wood stains using a parts
 ├── pallet-calculator.html  # Pallet Calculator
 ├── room-estimator.html     # Room Estimator
 ├── stain-calculator.html   # Stain Calculator
+├── emc-calculator.html     # EMC Calculator
 ├── style.css               # Shared styles
 ├── home.css                # Home screen styles
 ├── room-estimator.css      # Room Estimator styles
 ├── stain-calculator.css    # Stain Calculator styles
+├── emc-calculator.css      # EMC Calculator styles
 ├── app.js                  # Pallet Calculator logic
 ├── room-estimator.js       # Room Estimator logic
-└── stain-calculator.js     # Stain Calculator logic
+├── stain-calculator.js     # Stain Calculator logic
+├── emc-calculator.js       # EMC Calculator logic
+├── logo.jpeg               # Brand logo
+└── favicon.ico             # Site favicon
 ```
 
 ## License
