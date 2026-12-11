@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMC Calculator — Wood Floor Suite</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="emc-calculator.css">
+</head>
+<body>
+  <main class="card">
+
+    <header class="header">
+      <div class="brand-bar">
+        <a href="index.html" class="back-link">
+          <img src="logo.jpeg" alt="Wood Floor Suite" class="nav-logo" width="34" height="34">
+          <span>← Wood Floor Suite</span>
+        </a>
+      </div>
+      <div class="header-label">Equilibrium · Acclimation · Moisture</div>
+      <h1>EMC <span>Calculator</span></h1>
+    </header>
+
+    <div class="body">
+
+      <!-- Temperature -->
+      <div class="field-group">
+        <label for="temperature">Jobsite Temperature</label>
+        <div class="input-row">
+          <input type="number" id="temperature" placeholder="e.g. 70" step="any" inputmode="decimal">
+          <div class="pill-group" id="tempUnitGroup" role="group" aria-label="Temperature unit">
+            <button type="button" class="pill-btn active" id="btnUnitF" data-unit="F" aria-pressed="true">°F</button>
+            <button type="button" class="pill-btn" id="btnUnitC" data-unit="C" aria-pressed="false">°C</button>
+          </div>
+        </div>
+        <div class="hint">Recommended living range: 60–80 °F (15.5–26.7 °C)</div>
+      </div>
+
+      <!-- Relative Humidity -->
+      <div class="field-group">
+        <label for="humidity">Relative Humidity (RH %)</label>
+        <input type="number" id="humidity" placeholder="e.g. 40" min="1" max="99" step="any" inputmode="decimal">
+        <div class="hint">Valid range: 1–99% (Recommended: 30–50% RH)</div>
+      </div>
+
+      <!-- Optional Moisture Meter Check -->
+      <section class="optional-panel" aria-labelledby="moistureCheckTitle">
+        <div class="optional-header">
+          <h2 class="optional-title" id="moistureCheckTitle">Moisture Meter Check (Optional)</h2>
+          <p class="optional-desc">Compare your moisture meter readings against target EMC and industry standard subfloor limits.</p>
+        </div>
+
+        <div class="optional-grid">
+          <div class="field-group">
+            <label for="woodMoisture">Wood Moisture (%)</label>
+            <input type="number" id="woodMoisture" placeholder="e.g. 8.0" min="0" max="100" step="any" inputmode="decimal">
+          </div>
+
+          <div class="field-group">
+            <label for="subfloorMoisture">Wood Subfloor Moisture (%)</label>
+            <input type="number" id="subfloorMoisture" placeholder="e.g. 9.5" min="0" max="100" step="any" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="field-group board-width-group">
+          <label>Board Width (Subfloor Tolerance)</label>
+          <div class="pill-group" id="boardWidthGroup" role="group" aria-label="Board width">
+            <button type="button" class="pill-btn active" id="btnWidthNarrow" data-width="narrow" aria-pressed="true">Narrow (&lt; 3&quot;)</button>
+            <button type="button" class="pill-btn" id="btnWidthWide" data-width="wide" aria-pressed="false">Wide (3&quot; or wider)</button>
+          </div>
+          <div class="hint" id="widthHint">Max allowed wood-to-subfloor difference: 4%</div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <button type="button" class="calc-btn" id="calcBtn">Calculate EMC</button>
+      <button type="button" class="reset-btn" id="resetBtn">New Calculation</button>
+
+      <div id="result" aria-live="polite"></div>
+
+    </div>
+
+    <div class="footer">Hailwood-Horrobin formula (USDA) · Acclimation &amp; subfloor verification</div>
+  </main>
+
+  <script src="emc-calculator.js"></script>
+</body>
+</html>
