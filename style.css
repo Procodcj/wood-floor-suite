@@ -145,8 +145,10 @@ select {
   width: 100%;
 }
 
-input::placeholder {
-  color: #9A8B83;
+input::placeholder,
+textarea::placeholder {
+  color: #7A6B63;
+  opacity: 1;
 }
 
 input:focus,

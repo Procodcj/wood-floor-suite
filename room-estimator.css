@@ -72,6 +72,12 @@
   min-width: 0;
 }
 
+.section-row input::placeholder,
+.waste-custom-wrap input::placeholder {
+  color: #7A6B63;
+  opacity: 1;
+}
+
 .section-label {
   font-size: 12px;
   font-weight: 700;

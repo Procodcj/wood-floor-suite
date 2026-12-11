@@ -48,6 +48,11 @@
   min-width: 0;
 }
 
+.color-row input::placeholder {
+  color: #7A6B63;
+  opacity: 1;
+}
+
 .parts-input {
   max-width: 90px;
   flex-shrink: 0;
